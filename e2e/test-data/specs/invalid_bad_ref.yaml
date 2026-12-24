@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info:
+  title: Bad ref
+  version: 1.0.0
+paths:
+  /books:
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Missing"
+components:
+  schemas: {}

@@ -1,0 +1,934 @@
+[
+ {
+  "id": "TC-NAV-01",
+  "req": [
+   "NAV"
+  ],
+  "technique": "Smoke",
+  "steps": "Open the landing page",
+  "expected": "Title, heading, sign-in link, 4 steps and 9 features are shown"
+ },
+ {
+  "id": "TC-NAV-02",
+  "req": [
+   "NAV"
+  ],
+  "technique": "Navigation",
+  "steps": "Click \"Features\" in the top menu",
+  "expected": "The address ends in #features and the section is in view"
+ },
+ {
+  "id": "TC-NAV-03",
+  "req": [
+   "NAV"
+  ],
+  "technique": "Navigation",
+  "steps": "Landing > Sign in > Create account, then back, forward, reload",
+  "expected": "The right page is shown after every step"
+ },
+ {
+  "id": "TC-NAV-04",
+  "req": [
+   "NAV"
+  ],
+  "technique": "Negative",
+  "steps": "Open /no-such-page",
+  "expected": "The landing page opens"
+ },
+ {
+  "id": "TC-NAV-05",
+  "req": [
+   "NAV"
+  ],
+  "technique": "Network stub",
+  "steps": "Click \"GitHub repository\"",
+  "expected": "A new tab opens on github.com"
+ },
+ {
+  "id": "TC-AUTH-01",
+  "req": [
+   "FR1.1",
+   "FR1.2"
+  ],
+  "technique": "Positive",
+  "steps": "Sign in with a registered account",
+  "expected": "Status 200, the workspace opens"
+ },
+ {
+  "id": "TC-AUTH-02",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "Negative",
+  "steps": "Sign in with a wrong password",
+  "expected": "Status 401, generic error, password field cleared"
+ },
+ {
+  "id": "TC-AUTH-03",
+  "req": [
+   "FR1.1"
+  ],
+  "technique": "Validation",
+  "steps": "Submit the empty form",
+  "expected": "Both field errors, no request sent"
+ },
+ {
+  "id": "TC-AUTH-04",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "State transition",
+  "steps": "Enter a wrong password 5 times, then the right one",
+  "expected": "4 x 401, then 423; the account stays locked"
+ },
+ {
+  "id": "TC-AUTH-05",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "Session",
+  "steps": "Open a protected page signed out, then sign in",
+  "expected": "Sign-in page first, then the requested page"
+ },
+ {
+  "id": "TC-AUTH-06",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "Session",
+  "steps": "Open /signin with a saved session",
+  "expected": "The workspace opens, the account name is shown"
+ },
+ {
+  "id": "TC-AUTH-07",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "Session",
+  "steps": "Sign out, then open the workspace",
+  "expected": "Token removed, sign-in page shown"
+ },
+ {
+  "id": "TC-AUTH-08",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "Session",
+  "steps": "Open the workspace with an invalid token",
+  "expected": "Token removed, sign-in page shown"
+ },
+ {
+  "id": "TC-REG-01",
+  "req": [
+   "FR2.1"
+  ],
+  "technique": "Positive",
+  "steps": "Register with valid data and sign in",
+  "expected": "Success message, then the workspace"
+ },
+ {
+  "id": "TC-REG-02",
+  "req": [
+   "FR2.1"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: empty full name",
+  "expected": "Full name is required"
+ },
+ {
+  "id": "TC-REG-03",
+  "req": [
+   "FR2.1"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: empty email",
+  "expected": "Email is required"
+ },
+ {
+  "id": "TC-REG-04",
+  "req": [
+   "FR2.1"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: malformed email",
+  "expected": "Enter a valid email address"
+ },
+ {
+  "id": "TC-REG-05",
+  "req": [
+   "FR2.2"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: password of 7 characters (boundary)",
+  "expected": "Password must be at least 8 characters long"
+ },
+ {
+  "id": "TC-REG-06",
+  "req": [
+   "FR2.2"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: password without a number",
+  "expected": "Password must contain at least one number"
+ },
+ {
+  "id": "TC-REG-07",
+  "req": [
+   "FR2.2"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: password without a letter",
+  "expected": "Password must contain at least one letter"
+ },
+ {
+  "id": "TC-REG-08",
+  "req": [
+   "FR2.2"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: different confirmation",
+  "expected": "Passwords do not match"
+ },
+ {
+  "id": "TC-REG-09",
+  "req": [
+   "FR2.2"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Register with: every field empty",
+  "expected": "Full name is required; Email is required; Password must be at least 8 characters long; Password must contain at least one letter; Password must contain at least one number"
+ },
+ {
+  "id": "TC-REG-10",
+  "req": [
+   "FR2.1"
+  ],
+  "technique": "Negative",
+  "steps": "Register an existing email in capitals",
+  "expected": "\"Email already registered\""
+ },
+ {
+  "id": "TC-REG-11",
+  "req": [
+   "FR2.1"
+  ],
+  "technique": "Boundary",
+  "steps": "Register with a name of 121 characters",
+  "expected": "The message explains the 120-character limit"
+ },
+ {
+  "id": "TC-PRJ-01",
+  "req": [
+   "FR3.1",
+   "FR3.2"
+  ],
+  "technique": "Positive",
+  "steps": "Create a project in the dialog",
+  "expected": "Setup page opens; the workspace row shows name, description, 0/0 and status"
+ },
+ {
+  "id": "TC-PRJ-02",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "Negative",
+  "steps": "Create a project whose name exists in other letter case",
+  "expected": "\"A project with this name already exists\""
+ },
+ {
+  "id": "TC-PRJ-03",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "Boundary",
+  "steps": "Submit no name, then type 101 characters",
+  "expected": "Name required; input stops at 100 characters"
+ },
+ {
+  "id": "TC-PRJ-04",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "UI behaviour",
+  "steps": "Close the dialog with Cancel, Escape and the backdrop",
+  "expected": "The dialog closes each time"
+ },
+ {
+  "id": "TC-PRJ-05",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Keyboard",
+  "steps": "Focus a row and press Enter",
+  "expected": "The project opens"
+ },
+ {
+  "id": "TC-PRJ-06",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Navigation",
+  "steps": "Choose another project in the switcher",
+  "expected": "The other project opens"
+ },
+ {
+  "id": "TC-PRJ-07",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "API + UI",
+  "steps": "Rename a project with PATCH, open the workspace",
+  "expected": "Only the new name is listed"
+ },
+ {
+  "id": "TC-SPEC-01",
+  "req": [
+   "FR4.1",
+   "FR4.2",
+   "FR17.1"
+  ],
+  "technique": "File upload",
+  "steps": "Upload an OpenAPI 3 file",
+  "expected": "Status 201; openapi3, 5 paths, 7 operations"
+ },
+ {
+  "id": "TC-SPEC-02",
+  "req": [
+   "FR4.2"
+  ],
+  "technique": "Data-driven (CSV)",
+  "steps": "Upload broken_syntax.yaml",
+  "expected": "Status 422 and \"Invalid YAML\""
+ },
+ {
+  "id": "TC-SPEC-03",
+  "req": [
+   "FR4.2"
+  ],
+  "technique": "Data-driven (CSV)",
+  "steps": "Upload invalid_bad_ref.yaml",
+  "expected": "Status 422 and \"Unresolvable $ref: #/components/schemas/Missing\""
+ },
+ {
+  "id": "TC-SPEC-04",
+  "req": [
+   "FR4.2"
+  ],
+  "technique": "Data-driven (CSV)",
+  "steps": "Upload invalid_missing_info.yaml",
+  "expected": "Status 422 and \"'info' is a required property\""
+ },
+ {
+  "id": "TC-SPEC-05",
+  "req": [
+   "FR4.2"
+  ],
+  "technique": "Data-driven (CSV)",
+  "steps": "Upload not_openapi.json",
+  "expected": "Status 422 and \"Not an OpenAPI/Swagger document\""
+ },
+ {
+  "id": "TC-SPEC-06",
+  "req": [
+   "FR4.1"
+  ],
+  "technique": "Negative",
+  "steps": "Drop a .txt file",
+  "expected": "\"Unsupported file type\""
+ },
+ {
+  "id": "TC-SPEC-07",
+  "req": [
+   "FR4.1",
+   "FR4.2"
+  ],
+  "technique": "Drag and drop",
+  "steps": "Drop a Swagger 2 file",
+  "expected": "swagger2, 20 operations"
+ },
+ {
+  "id": "TC-SPEC-08",
+  "req": [
+   "FR17.1"
+  ],
+  "technique": "Negative",
+  "steps": "Upload a valid file, then an invalid one, reload",
+  "expected": "The valid file is still active"
+ },
+ {
+  "id": "TC-ENV-01",
+  "req": [
+   "FR4.3",
+   "FR4.5"
+  ],
+  "technique": "Positive",
+  "steps": "Save environment and open an operation",
+  "expected": "Toast appears and disappears; 7 operations; parameters listed"
+ },
+ {
+  "id": "TC-ENV-02",
+  "req": [
+   "FR4.3"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Save base URL: empty",
+  "expected": "\"Base URL is required\""
+ },
+ {
+  "id": "TC-ENV-03",
+  "req": [
+   "FR4.3"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Save base URL: no scheme",
+  "expected": "\"Enter an absolute http:// or https:// URL\""
+ },
+ {
+  "id": "TC-ENV-04",
+  "req": [
+   "FR4.3"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Save base URL: unsupported scheme",
+  "expected": "\"Enter an absolute http:// or https:// URL\""
+ },
+ {
+  "id": "TC-ENV-05",
+  "req": [
+   "FR4.3"
+  ],
+  "technique": "Data-driven (JSON)",
+  "steps": "Save base URL: whitespace (rejected by the server)",
+  "expected": "\"Base URL must not contain whitespace\""
+ },
+ {
+  "id": "TC-ENV-06",
+  "req": [
+   "FR4.4"
+  ],
+  "technique": "Security",
+  "steps": "Save a bearer token",
+  "expected": "Only the last 4 characters are shown; the token is not in the page"
+ },
+ {
+  "id": "TC-ENV-07",
+  "req": [
+   "FR4.3"
+  ],
+  "technique": "Mocked delay",
+  "steps": "Type before the project data has arrived",
+  "expected": "The typed text is kept"
+ },
+ {
+  "id": "TC-MAP-01",
+  "req": [
+   "FR5.1",
+   "FR17.2"
+  ],
+  "technique": "Positive",
+  "steps": "Open the map, show authentication and alternative edges",
+  "expected": "7 nodes; 4, then 8, then more edges"
+ },
+ {
+  "id": "TC-MAP-02",
+  "req": [
+   "FR5.2"
+  ],
+  "technique": "Positive",
+  "steps": "Select an operation and one of its bindings",
+  "expected": "Producer, consumer field and confidence 0.90 are shown"
+ },
+ {
+  "id": "TC-MAP-03",
+  "req": [
+   "FR5.3",
+   "FR17.2"
+  ],
+  "technique": "Business rule",
+  "steps": "Read all call sequences",
+  "expected": "7 sequences, each starts with POST /auth/login"
+ },
+ {
+  "id": "TC-SES-01",
+  "req": [
+   "FR6.1",
+   "FR6.3",
+   "FR6.7"
+  ],
+  "technique": "Decision table",
+  "steps": "Remove authorization, scope or category",
+  "expected": "Start is disabled in each case"
+ },
+ {
+  "id": "TC-SES-02",
+  "req": [
+   "FR6.1",
+   "FR5.3"
+  ],
+  "technique": "Positive",
+  "steps": "Choose the order workflow",
+  "expected": "5 steps in the right order"
+ },
+ {
+  "id": "TC-SES-03",
+  "req": [
+   "FR6.1"
+  ],
+  "technique": "Negative",
+  "steps": "Open the page without a specification",
+  "expected": "A message with a link to API Setup"
+ },
+ {
+  "id": "TC-RES-01",
+  "req": [
+   "FR7.1",
+   "FR7.2",
+   "FR7.3",
+   "FR10.1",
+   "FR10.2",
+   "FR10.4"
+  ],
+  "technique": "End to end",
+  "steps": "Run a session, filter failures, open evidence, open coverage",
+  "expected": "Totals add up; planted bug found; secrets masked; coverage 7/7 and 5/5"
+ },
+ {
+  "id": "TC-RES-02",
+  "req": [
+   "FR7.4",
+   "FR5.4"
+  ],
+  "technique": "Positive",
+  "steps": "Open the Log and Resource pool tabs",
+  "expected": "Log lines are listed; the token in the pool is masked"
+ },
+ {
+  "id": "TC-COV-01",
+  "req": [
+   "FR10.1"
+  ],
+  "technique": "Empty state",
+  "steps": "Open coverage before any session",
+  "expected": "0 / 7 and a link to start a session"
+ },
+ {
+  "id": "TC-COV-02",
+  "req": [
+   "FR10.1"
+  ],
+  "technique": "Session",
+  "steps": "Open a coverage link signed out, then sign in",
+  "expected": "The same session is shown (?session= kept)"
+ },
+ {
+  "id": "TC-MOCK-01",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Mock (fulfill)",
+  "steps": "Return 3 fake projects",
+  "expected": "3 rows with their status"
+ },
+ {
+  "id": "TC-MOCK-02",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Mock (error 500)",
+  "steps": "Return status 500",
+  "expected": "The server message is shown"
+ },
+ {
+  "id": "TC-MOCK-03",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Mock (abort)",
+  "steps": "Abort the request",
+  "expected": "\"Cannot reach the server\""
+ },
+ {
+  "id": "TC-MOCK-04",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Mock (delay)",
+  "steps": "Hold the response",
+  "expected": "\"Loading...\" first, then the empty state"
+ },
+ {
+  "id": "TC-MOCK-05",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Mock (modify)",
+  "steps": "Change the real response",
+  "expected": "The changed description is shown"
+ },
+ {
+  "id": "TC-MOCK-06",
+  "req": [
+   "FR6.4",
+   "FR17.4"
+  ],
+  "technique": "Mock (request + response)",
+  "steps": "Start with the LLM option, mock the fallback warning",
+  "expected": "llm: true is sent; the warning is shown"
+ },
+ {
+  "id": "TC-API-01",
+  "req": [
+   "INFRA"
+  ],
+  "technique": "API GET",
+  "steps": "GET /health",
+  "expected": "200 and status ok"
+ },
+ {
+  "id": "TC-API-02",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "API GET",
+  "steps": "GET /api/auth/me",
+  "expected": "Only id, name and email are returned"
+ },
+ {
+  "id": "TC-API-03",
+  "req": [
+   "FR3.1",
+   "FR3.2"
+  ],
+  "technique": "API POST, GET",
+  "steps": "Create and read a project",
+  "expected": "201, trimmed name, same data on read"
+ },
+ {
+  "id": "TC-API-04",
+  "req": [
+   "FR4.3"
+  ],
+  "technique": "API PUT",
+  "steps": "Set the environment",
+  "expected": "200, trailing slashes removed"
+ },
+ {
+  "id": "TC-API-05",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "API PATCH",
+  "steps": "Rename; duplicate; blank name",
+  "expected": "200; 409; 422"
+ },
+ {
+  "id": "TC-API-06",
+  "req": [
+   "INFRA"
+  ],
+  "technique": "API DELETE",
+  "steps": "DELETE a project",
+  "expected": "405, because projects cannot be deleted"
+ },
+ {
+  "id": "TC-API-07",
+  "req": [
+   "FR1.2"
+  ],
+  "technique": "API security",
+  "steps": "Call 3 endpoints without a token",
+  "expected": "401"
+ },
+ {
+  "id": "TC-API-08",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "API security",
+  "steps": "Read and rename another user's project",
+  "expected": "404"
+ },
+ {
+  "id": "TC-API-09",
+  "req": [
+   "FR6.7",
+   "FR7.1"
+  ],
+  "technique": "API workflow",
+  "steps": "Create a session without, then with authorization; run twice",
+  "expected": "422; 201; completed; 409"
+ },
+ {
+  "id": "TC-API-10",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "Robustness",
+  "steps": "Create a project with a NUL character",
+  "expected": "422"
+ },
+ {
+  "id": "TC-API-11",
+  "req": [
+   "FR3.1"
+  ],
+  "technique": "Boundary",
+  "steps": "GET project 99999999999",
+  "expected": "404 or 422"
+ },
+ {
+  "id": "TC-BK-01",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "API GET",
+  "steps": "List books by genre with a limit; limit 51",
+  "expected": "1 fiction book; 422"
+ },
+ {
+  "id": "TC-BK-02",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "API POST",
+  "steps": "Create a book with and without a token",
+  "expected": "201 and readable; 401"
+ },
+ {
+  "id": "TC-BK-03",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "API DELETE",
+  "steps": "Cancel an order as bob, then twice as alice",
+  "expected": "404; 204; 204; status cancelled"
+ },
+ {
+  "id": "TC-BK-04",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "Planted BUG-01",
+  "steps": "Create a book with an empty title",
+  "expected": "422"
+ },
+ {
+  "id": "TC-BK-05",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "Planted BUG-02",
+  "steps": "Read an unknown book",
+  "expected": "404"
+ },
+ {
+  "id": "TC-BK-06",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "Planted BUG-03",
+  "steps": "Place a valid order",
+  "expected": "201"
+ },
+ {
+  "id": "TC-BK-07",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "Planted BUG-04",
+  "steps": "Read an order",
+  "expected": "total is a number"
+ },
+ {
+  "id": "TC-BK-08",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "Planted BUG-05",
+  "steps": "Order 100 copies (documented maximum)",
+  "expected": "Accepted"
+ },
+ {
+  "id": "TC-BK-09",
+  "req": [
+   "BOOKSTORE"
+  ],
+  "technique": "Planted BUG-06",
+  "steps": "Read alice's order as bob",
+  "expected": "404"
+ },
+ {
+  "id": "TC-VIS-01",
+  "req": [
+   "UI"
+  ],
+  "technique": "Visual comparison",
+  "steps": "Sign-in page",
+  "expected": "At most 200 pixels differ from sign-in.png"
+ },
+ {
+  "id": "TC-VIS-02",
+  "req": [
+   "UI"
+  ],
+  "technique": "Visual comparison",
+  "steps": "Registration errors",
+  "expected": "At most 200 pixels differ from register-errors.png"
+ },
+ {
+  "id": "TC-VIS-03",
+  "req": [
+   "UI"
+  ],
+  "technique": "Visual comparison",
+  "steps": "Landing page, animation masked",
+  "expected": "At most 200 pixels differ from landing.png"
+ },
+ {
+  "id": "TC-VIS-04",
+  "req": [
+   "UI"
+  ],
+  "technique": "Visual comparison",
+  "steps": "Workspace with fixed data",
+  "expected": "At most 200 pixels differ from workspace.png"
+ },
+ {
+  "id": "TC-VIS-05",
+  "req": [
+   "UI"
+  ],
+  "technique": "Visual comparison",
+  "steps": "New-project dialog",
+  "expected": "At most 200 pixels differ from new-project-dialog.png"
+ },
+ {
+  "id": "TC-RSP-1A",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the landing page at 1440 px",
+  "expected": "No sideways scrolling"
+ },
+ {
+  "id": "TC-RSP-1B",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the sign-in page at 1440 px",
+  "expected": "Button reachable, email field wider than 200 px"
+ },
+ {
+  "id": "TC-RSP-2A",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the landing page at 1280 px",
+  "expected": "No sideways scrolling"
+ },
+ {
+  "id": "TC-RSP-2B",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the sign-in page at 1280 px",
+  "expected": "Button reachable, email field wider than 200 px"
+ },
+ {
+  "id": "TC-RSP-3A",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the landing page at 1024 px",
+  "expected": "No sideways scrolling"
+ },
+ {
+  "id": "TC-RSP-3B",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the sign-in page at 1024 px",
+  "expected": "Button reachable, email field wider than 200 px"
+ },
+ {
+  "id": "TC-RSP-4A",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the landing page at 768 px",
+  "expected": "No sideways scrolling"
+ },
+ {
+  "id": "TC-RSP-4B",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the sign-in page at 768 px",
+  "expected": "Button reachable, email field wider than 200 px"
+ },
+ {
+  "id": "TC-RSP-5A",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the landing page at 390 px",
+  "expected": "No sideways scrolling"
+ },
+ {
+  "id": "TC-RSP-5B",
+  "req": [
+   "UI-5"
+  ],
+  "technique": "Responsive",
+  "steps": "Open the sign-in page at 390 px",
+  "expected": "Button reachable, email field wider than 200 px"
+ },
+ {
+  "id": "TC-AI-01",
+  "req": [
+   "FR3.1",
+   "FR3.2"
+  ],
+  "technique": "AI-generated",
+  "steps": "Create a project",
+  "expected": "Setup page, breadcrumb and table row"
+ },
+ {
+  "id": "TC-AI-02",
+  "req": [
+   "FR3.2"
+  ],
+  "technique": "AI-generated",
+  "steps": "Create the same project twice",
+  "expected": "Duplicate message, dialog stays open"
+ },
+ {
+  "id": "TC-AI-03",
+  "req": [
+   "FR4.1",
+   "FR4.3",
+   "FR4.4"
+  ],
+  "technique": "AI-generated",
+  "steps": "Save an API key",
+  "expected": "Toast, masked key, empty field"
+ },
+ {
+  "id": "TC-AI-04",
+  "req": [
+   "FR4.4"
+  ],
+  "technique": "AI-generated",
+  "steps": "Save Basic authentication without credentials",
+  "expected": "Both credential errors"
+ }
+]

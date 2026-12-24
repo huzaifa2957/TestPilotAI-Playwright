@@ -1,0 +1,5 @@
+id,file,error
+TC-SPEC-02,broken_syntax.yaml,Invalid YAML
+TC-SPEC-03,invalid_bad_ref.yaml,Unresolvable $ref: #/components/schemas/Missing
+TC-SPEC-04,invalid_missing_info.yaml,'info' is a required property
+TC-SPEC-05,not_openapi.json,Not an OpenAPI/Swagger document

@@ -1,0 +1,10 @@
+[
+  { "id": "TC-REG-02", "title": "empty full name", "fullName": "", "email": "valid@example.com", "password": "Passw0rd1", "confirm": "Passw0rd1", "errors": ["Full name is required"] },
+  { "id": "TC-REG-03", "title": "empty email", "fullName": "Test User", "email": "", "password": "Passw0rd1", "confirm": "Passw0rd1", "errors": ["Email is required"] },
+  { "id": "TC-REG-04", "title": "malformed email", "fullName": "Test User", "email": "not-an-email", "password": "Passw0rd1", "confirm": "Passw0rd1", "errors": ["Enter a valid email address"] },
+  { "id": "TC-REG-05", "title": "password of 7 characters (boundary)", "fullName": "Test User", "email": "valid@example.com", "password": "Passw0r", "confirm": "Passw0r", "errors": ["Password must be at least 8 characters long"] },
+  { "id": "TC-REG-06", "title": "password without a number", "fullName": "Test User", "email": "valid@example.com", "password": "PasswordOnly", "confirm": "PasswordOnly", "errors": ["Password must contain at least one number"] },
+  { "id": "TC-REG-07", "title": "password without a letter", "fullName": "Test User", "email": "valid@example.com", "password": "1234567890", "confirm": "1234567890", "errors": ["Password must contain at least one letter"] },
+  { "id": "TC-REG-08", "title": "different confirmation", "fullName": "Test User", "email": "valid@example.com", "password": "Passw0rd1", "confirm": "Passw0rd2", "errors": ["Passwords do not match"] },
+  { "id": "TC-REG-09", "title": "every field empty", "fullName": "", "email": "", "password": "", "confirm": "", "errors": ["Full name is required", "Email is required", "Password must be at least 8 characters long", "Password must contain at least one letter", "Password must contain at least one number"] }
+]

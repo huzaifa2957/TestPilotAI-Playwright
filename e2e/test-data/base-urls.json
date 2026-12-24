@@ -1,0 +1,6 @@
+[
+  { "id": "TC-ENV-02", "title": "empty", "url": "", "error": "Base URL is required" },
+  { "id": "TC-ENV-03", "title": "no scheme", "url": "localhost:8101", "error": "Enter an absolute http:// or https:// URL" },
+  { "id": "TC-ENV-04", "title": "unsupported scheme", "url": "ftp://files.example.com", "error": "Enter an absolute http:// or https:// URL" },
+  { "id": "TC-ENV-05", "title": "whitespace (rejected by the server)", "url": "http://my host", "error": "Base URL must not contain whitespace" }
+]

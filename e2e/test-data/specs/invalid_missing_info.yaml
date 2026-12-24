@@ -1,0 +1,6 @@
+openapi: 3.0.3
+paths:
+  /books:
+    get:
+      summary: List books
+      responses: "not-a-map"

@@ -1,0 +1,8 @@
+node_modules/
+.auth/
+.app-dist/
+.env
+test-results/
+playwright-report/
+results/
+.playwright-mcp/
