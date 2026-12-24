@@ -1,0 +1,10 @@
+openapi: 3.0.3
+info:
+  title: Broken
+  version: 1.0.0
+paths:
+  /books:
+    get:
+      responses: [unclosed
+        "200":
+          description: OK

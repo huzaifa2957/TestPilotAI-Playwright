@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest
+pytest-cov
+pytest-html
+pytest-json-report
+ruff
+-r requirements-ml.txt

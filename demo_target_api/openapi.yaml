@@ -1,0 +1,322 @@
+openapi: 3.0.3
+info:
+  title: Demo Bookstore API
+  version: 1.0.0
+  description: >-
+    Bookstore/orders demo target for TestPilot AI. This document is the CONTRACT.
+    Test credentials only: alice / alice-pass-1 and bob / bob-pass-2.
+servers:
+  - url: http://localhost:8001
+tags:
+  - name: auth
+  - name: books
+  - name: orders
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: Sign in and obtain a bearer token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /books:
+    get:
+      tags: [books]
+      operationId: listBooks
+      summary: List books
+      security: []
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+          example: 5
+        - name: genre
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Genre'
+      responses:
+        '200':
+          description: Books
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    post:
+      tags: [books]
+      operationId: createBook
+      summary: Create a book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /books/{bookId}:
+    get:
+      tags: [books]
+      operationId: getBook
+      summary: Get a book by id
+      security: []
+      parameters:
+        - name: bookId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: The book
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /orders:
+    post:
+      tags: [orders]
+      operationId: createOrder
+      summary: Place an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreate'
+      responses:
+        '201':
+          description: Order placed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /orders/{orderId}:
+    parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+    get:
+      tags: [orders]
+      operationId: getOrder
+      summary: Get one of your orders
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      tags: [orders]
+      operationId: cancelOrder
+      summary: Cancel one of your orders (sets status to cancelled; idempotent)
+      responses:
+        '204':
+          description: Cancelled
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: >-
+        Token from POST /auth/login. Tokens never expire (demo purposes only).
+  responses:
+    Unauthorized:
+      description: Missing or invalid credentials
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Genre:
+      type: string
+      enum: [fiction, science, history]
+      example: fiction
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          example: alice
+        password:
+          type: string
+          example: alice-pass-1
+    Token:
+      type: object
+      required: [access_token, token_type]
+      properties:
+        access_token:
+          type: string
+          example: 3f2a9c0d1b7e4a6f8c5d2e1f0a9b8c7d
+        token_type:
+          type: string
+          example: bearer
+    Book:
+      type: object
+      required: [id, title, author, price, genre, stock]
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: The Silent Orbit
+        author:
+          type: string
+          example: Mara Quinn
+        price:
+          type: number
+          example: 12.99
+        genre:
+          $ref: '#/components/schemas/Genre'
+        stock:
+          type: integer
+          example: 20
+    BookCreate:
+      type: object
+      required: [title, author, price, genre]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Deep Field
+        author:
+          type: string
+          minLength: 1
+          maxLength: 60
+          example: Ana Diaz
+        price:
+          type: number
+          minimum: 0.01
+          maximum: 1000
+          example: 15.5
+        genre:
+          $ref: '#/components/schemas/Genre'
+        stock:
+          type: integer
+          minimum: 0
+          maximum: 500
+          default: 0
+          example: 10
+    OrderCreate:
+      type: object
+      required: [bookId, quantity]
+      properties:
+        bookId:
+          type: integer
+          minimum: 1
+          example: 1
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 100
+          example: 2
+    Order:
+      type: object
+      required: [id, bookId, quantity, total, status, owner]
+      properties:
+        id:
+          type: integer
+          example: 1
+        bookId:
+          type: integer
+          example: 1
+        quantity:
+          type: integer
+          example: 2
+        total:
+          type: number
+          example: 25.98
+        status:
+          type: string
+          enum: [placed, cancelled]
+          example: placed
+        owner:
+          type: string
+          example: alice
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+          example: Not found

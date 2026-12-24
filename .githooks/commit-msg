@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Safety net: strip AI attribution lines from commit messages (see CLAUDE.md, section 6).
+# Enable once per clone:  git config core.hooksPath .githooks
+set -eu
+msg_file="$1"
+tmp_file="${msg_file}.tmp.$$"
+grep -viE '^Co-Authored-By:.*(claude|anthropic)|^Claude-Session:|Generated with \[?Claude' \
+  "$msg_file" > "$tmp_file" || true
+mv "$tmp_file" "$msg_file"

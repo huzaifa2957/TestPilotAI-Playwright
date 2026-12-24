@@ -1,0 +1,71 @@
+/* TestPilot AI design tokens (Prompt 21, replaces SRS UI-1). Channels are "R G B" so Tailwind
+   can apply opacity. Contrast ratios are recorded in docs/DECISIONS.md (USE-7, WCAG 2.1 AA). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page: 251 251 249; /* #FBFBF9 */
+  --surface: 255 255 255; /* #FFFFFF */
+  --subtle: 239 240 235; /* #EFF0EB */
+  --fg: 21 25 22; /* #151916 text primary */
+  --fg-2: 91 98 92; /* #5B625C text secondary */
+  --fg-muted: 111 117 111; /* #6F756F small muted text (AA 4.55:1 on page; #838A84 fails) */
+  --fg-faint: 131 138 132; /* #838A84 large / non-essential text only */
+  --ink: 11 14 14; /* #0B0E0E primary button */
+  --ink-hover: 29 42 33; /* #1D2A21 */
+  --teal: 31 106 117; /* #1F6A75 accent: links, focus, selected tab, graph edges */
+  --teal-light: 10 124 139; /* #0A7C8B, used at 50% for accent borders */
+  --band: 15 19 17; /* #0F1311 dark band, footer, toasts */
+  --band-fg: 245 245 244; /* #F5F5F4 */
+  --success: 30 127 79; /* #1E7F4F */
+  --success-fg: 24 107 67; /* #186B43 text on the success tint (#1E7F4F is 4.39:1 there) */
+  --success-tint: 232 243 236; /* #E8F3EC */
+  --warning: 178 107 0; /* #B26B00 dots and borders */
+  --warning-fg: 143 86 0; /* #8F5600 warning text (#B26B00 is 4.2:1 on white) */
+  --warning-tint: 251 241 224; /* #FBF1E0 */
+  --error: 192 57 43; /* #C0392B */
+  --error-fg: 169 50 38; /* #A93226 text on the error tint */
+  --error-tint: 251 234 232; /* #FBEAE8 */
+}
+
+/* Desktop layout (UI-5): designed for >= 1280 px, usable down to 1024 px. Light theme only. */
+html,
+body {
+  min-width: 1024px;
+  background-color: rgb(var(--page));
+  color: rgb(var(--fg));
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--teal));
+  outline-offset: 2px;
+}
+/* Dark top bar: bright teal focus ring (#1F6A75 is too dark on #0B0E0E); its white menus keep the normal ring. */
+.topnav-dark :focus-visible {
+  outline-color: #5fd4e0;
+}
+.topnav-dark [role="menu"] :focus-visible {
+  outline-color: rgb(var(--teal));
+}
+
+@layer utilities {
+  /* Dotted-grid canvas (Dependency Map, hero preview). */
+  .bg-dot-grid {
+    background-color: rgb(var(--page));
+    background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+}
+
+/* Native checkboxes and radios take the accent teal. */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: rgb(var(--teal));
+}

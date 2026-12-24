@@ -1,0 +1,7 @@
+# Lint settings for the standalone demo target API. pep8-naming (N) is not enabled:
+# camelCase names such as bookId/orderId mirror the hand-written OpenAPI contract.
+line-length = 100
+target-version = "py311"
+
+[lint]
+extend-select = ["I", "W", "UP"]

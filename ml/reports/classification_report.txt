@@ -1,0 +1,24 @@
+Random Forest baseline (test set)
+
+              precision    recall  f1-score   support
+
+         2xx      0.586     0.630     0.607        27
+         4xx      0.677     0.656     0.667        32
+         5xx      0.000     0.000     0.000         4
+
+    accuracy                          0.603        63
+   macro avg      0.421     0.429     0.425        63
+weighted avg      0.595     0.603     0.599        63
+
+
+Majority-class baseline (test set)
+
+              precision    recall  f1-score   support
+
+         2xx      0.000     0.000     0.000        27
+         4xx      0.508     1.000     0.674        32
+         5xx      0.000     0.000     0.000         4
+
+    accuracy                          0.508        63
+   macro avg      0.169     0.333     0.225        63
+weighted avg      0.258     0.508     0.342        63

@@ -1,0 +1,284 @@
+[
+  {
+    "id": "FR1.1",
+    "module": "Module 1 · User Authentication & Registration",
+    "source": "M01 – Sign In",
+    "feature": "User Sign-In",
+    "statement": "The system shall allow a registered user to sign in with an email address and password.",
+    "business_rule": "The email must be in a valid format and the password must be at least 8 characters long.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR1.2",
+    "module": "Module 1 · User Authentication & Registration",
+    "source": "M01 – Sign In",
+    "feature": "Credential Validation",
+    "statement": "The system shall validate the credentials against stored records and start a JWT-based session on success.",
+    "business_rule": "Passwords are stored only in hashed form. The account is temporarily locked after 5 consecutive failed attempts. Unverified accounts are redirected to email verification (M04).",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR2.1",
+    "module": "Module 1 · User Authentication & Registration",
+    "source": "M02 – Create Account",
+    "feature": "Account Registration",
+    "statement": "The system shall allow a new user to register by providing a full name, email address, password and password confirmation.",
+    "business_rule": "The email address must not already be registered.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR2.2",
+    "module": "Module 1 · User Authentication & Registration",
+    "source": "M02 – Create Account",
+    "feature": "Password Policy",
+    "statement": "The system shall validate that the password meets the password policy and that both password fields match.",
+    "business_rule": "Passwords must be at least 8 characters long and contain letters and numbers.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR3.1",
+    "module": "Module 1 · User Authentication & Registration",
+    "source": "M05 – Workspace",
+    "feature": "Project List",
+    "statement": "The system shall display all projects of the signed-in user with name, description, exercised operations and status.",
+    "business_rule": "Users can view and open only their own projects.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR3.2",
+    "module": "Module 1 · User Authentication & Registration",
+    "source": "M05 – Workspace",
+    "feature": "Create Project",
+    "statement": "The system shall allow the user to create a new project by entering a name and description (S02).",
+    "business_rule": "Project names must be unique for a user.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR4.1",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M07 – API Setup",
+    "feature": "Specification Upload",
+    "statement": "The system shall allow the user to upload an OpenAPI/Swagger specification in YAML or JSON format by drag-and-drop or file selection.",
+    "business_rule": "Only .yaml, .yml and .json files in OpenAPI/Swagger format are accepted (CON-5).",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR4.2",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M07 – API Setup",
+    "feature": "Specification Validation",
+    "statement": "The system shall validate the specification and display either the number of paths and operations found or the validation errors.",
+    "business_rule": "A specification that fails validation cannot be used for testing.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR4.3",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M07 – API Setup",
+    "feature": "Target Environment",
+    "statement": "The system shall allow the user to set the environment name and the base URL of the target API.",
+    "business_rule": "The base URL must be a valid HTTP or HTTPS address.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR4.4",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M07 – API Setup",
+    "feature": "Authentication Setup",
+    "statement": "The system shall allow the user to configure authentication as Bearer token, API key (header or query), Basic or None.",
+    "business_rule": "Credentials are stored securely and masked in logs, reports and dataset exports (CON-9).",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR4.5",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M07 – API Setup",
+    "feature": "Save and Explore",
+    "statement": "The system shall save the setup and open the API explorer (M08) showing the extracted operations, parameters, responses and authentication schemes.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR5.1",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M09 – Dependency Map",
+    "feature": "Dependency Inference",
+    "statement": "The system shall infer producer–consumer dependencies between operations and display them as an Operation Dependency Graph.",
+    "business_rule": "Dependencies are inferred from name, type and schema similarity; each one has a match confidence score.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR5.2",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M09 – Dependency Map",
+    "feature": "Binding Details",
+    "statement": "The system shall display the producer field, consumer field, match confidence and reason when the user selects a dependency.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR5.3",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M09 – Dependency Map",
+    "feature": "Valid Call Sequences",
+    "statement": "The system shall generate and display valid call sequences in which every operation is preceded by its prerequisites.",
+    "business_rule": "Authentication operations always precede protected operations.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR5.4",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "M09 – Dependency Map",
+    "feature": "Resource Pool",
+    "statement": "The system shall store values produced at runtime (such as IDs and tokens) in a resource pool and reuse them in later requests.",
+    "business_rule": "Tokens and other secrets are masked when displayed.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR6.1",
+    "module": "Module 3 · AI-Based Test Generation",
+    "source": "M10 – New Test Session",
+    "feature": "Scope Selection",
+    "statement": "The system shall allow the user to select the operations or workflow to be tested.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR6.3",
+    "module": "Module 3 · AI-Based Test Generation",
+    "source": "M10 – New Test Session",
+    "feature": "Test Categories",
+    "statement": "The system shall allow the user to select positive, negative, boundary and multi-step workflow test cases.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR6.4",
+    "module": "Module 3 · AI-Based Test Generation",
+    "source": "M10 – New Test Session",
+    "feature": "Generation Strategies",
+    "statement": "The system shall allow the user to enable schema-rule, LLM-assisted and mutation-based generation and prioritisation of critical endpoints.",
+    "business_rule": "At least one generation strategy must be enabled.",
+    "status": "in_scope",
+    "implementation_note": "Schema-rule strategy (P09/P11) and LLM-assisted strategy via Gemini (optional P18) are built; mutation-based generation and prioritisation are not."
+  },
+  {
+    "id": "FR6.7",
+    "module": "Module 3 · AI-Based Test Generation",
+    "source": "M10 – New Test Session",
+    "feature": "Authorization Confirmation",
+    "statement": "The system shall require the user to confirm ownership of, or authorization to test, the target API before starting a session.",
+    "business_rule": "Sessions cannot start without this confirmation (CON-8).",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR7.1",
+    "module": "Module 4 · Functional Testing",
+    "source": "M12 – Functional Testing",
+    "feature": "Run Summary",
+    "statement": "The system shall display the total, passed and failed tests and the duration of the selected functional run.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR7.2",
+    "module": "Module 4 · Functional Testing",
+    "source": "M12 – Functional Testing",
+    "feature": "Assertion Results",
+    "statement": "The system shall display, for each executed test, the operation, expected outcome, actual status, verdict and latency.",
+    "business_rule": "The verdict is decided by the assertion, not by the HTTP status class; an expected 4xx rejection counts as passed.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR7.3",
+    "module": "Module 4 · Functional Testing",
+    "source": "M12 – Functional Testing",
+    "feature": "Execution Evidence",
+    "statement": "The system shall display the full request, response and assertion comparison of a selected test.",
+    "business_rule": "Credentials in requests are masked.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR7.4",
+    "module": "Module 4 · Functional Testing",
+    "source": "M12 – Functional Testing",
+    "feature": "Execution Log",
+    "statement": "The system shall display a time-stamped execution log of the run, including resolved prerequisites and captured values.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR10.1",
+    "module": "Module 7 · Coverage Monitoring & Analytics",
+    "source": "M17 – Coverage Analytics",
+    "feature": "API Coverage Metrics",
+    "statement": "The system shall display operation, path, parameter and value-partition coverage, each with its numerator and denominator.",
+    "business_rule": "An operation is an HTTP method combined with a documented path.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR10.2",
+    "module": "Module 7 · Coverage Monitoring & Analytics",
+    "source": "M17 – Coverage Analytics",
+    "feature": "Status-Code Coverage",
+    "statement": "The system shall display the share of documented operation/status-code pairs that were observed.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR10.4",
+    "module": "Module 7 · Coverage Monitoring & Analytics",
+    "source": "M17 – Coverage Analytics",
+    "feature": "Per-Operation Coverage",
+    "statement": "The system shall display, for each operation, whether it was exercised, its covered input partitions and its observed responses.",
+    "business_rule": null,
+    "status": "in_scope"
+  },
+  {
+    "id": "FR17.1",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "Event: Specification Uploaded",
+    "feature": "Specification Uploaded",
+    "statement": "The system shall parse and validate an uploaded specification and store its operations, parameters, schemas and authentication schemes.",
+    "business_rule": "An invalid specification never replaces the last valid one.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR17.2",
+    "module": "Module 2 · API Parsing & Dependency Extraction",
+    "source": "Event: Dependency Analysis Requested",
+    "feature": "Dependency Analysis Requested",
+    "statement": "The system shall build the Operation Dependency Graph and topologically ordered call sequences after a specification is validated.",
+    "business_rule": "Dependency cycles are broken at the edge with the lowest confidence.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR17.5",
+    "module": "Module 4 · Functional Testing",
+    "source": "Event: Test Response Received",
+    "feature": "Test Response Received",
+    "statement": "The system shall evaluate assertions, store evidence and add a labelled record to the ML dataset for every executed test.",
+    "business_rule": "Credentials are masked before evidence or dataset records are stored.",
+    "status": "in_scope"
+  },
+  {
+    "id": "FR17.4",
+    "module": "Module 3 · AI-Based Test Generation",
+    "source": "Event: LLM Request Failed",
+    "feature": "LLM Request Failed",
+    "statement": "The system shall retry failed LLM requests, switch to the alternate provider and continue generation without the LLM if both fail.",
+    "business_rule": "A test session must not stop because of an LLM failure.",
+    "status": "in_scope",
+    "implementation_note": "Prompt 19 (optional): FallbackChain Gemini -> Groq with up to 2 retries per provider and exponential back-off (1 s, 2 s) on timeout, HTTP 429 and 5xx (CI-4). If both fail, generation continues with schema rules (also for an llm-only session), the session log gets the WARNING 'LLM unavailable: generation continued with schema rules', and the session summary lists it under warnings (shown on M12)."
+  },
+  {
+    "id": "FR7.5",
+    "module": "Module 4 · Functional Testing",
+    "source": "M12 – Functional Testing",
+    "feature": "Batch and Parallel Execution",
+    "statement": "The system shall execute tests in batches with parallel requests.",
+    "business_rule": "Maximum concurrency is 4 requests by default.",
+    "status": "in_scope",
+    "implementation_note": "Prompt 20 (optional): Executor.run_cases runs ordered batches: consecutive read-only cases (GET/HEAD/OPTIONS only) run in parallel on up to EXECUTOR_MAX_CONCURRENCY=4 worker threads (allowed 1-4), one worker per case so multi-step steps stay in order; every state-changing case runs alone as a barrier, so verdicts equal the sequential run. The log is appended under a lock (ordered by timestamp), and all DB writes happen in the main thread."
+  }
+]

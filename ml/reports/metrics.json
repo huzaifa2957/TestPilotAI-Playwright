@@ -1,0 +1,97 @@
+{
+  "accuracy": 0.6032,
+  "precision_macro": 0.4212,
+  "recall_macro": 0.4286,
+  "f1_macro": 0.4246,
+  "per_class": {
+    "2xx": {
+      "precision": 0.5862,
+      "recall": 0.6296,
+      "f1": 0.6071,
+      "support": 27
+    },
+    "4xx": {
+      "precision": 0.6774,
+      "recall": 0.6562,
+      "f1": 0.6667,
+      "support": 32
+    },
+    "5xx": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    }
+  },
+  "confusion_matrix": [
+    [
+      17,
+      9,
+      1
+    ],
+    [
+      9,
+      21,
+      2
+    ],
+    [
+      3,
+      1,
+      0
+    ]
+  ],
+  "labels": [
+    "2xx",
+    "4xx",
+    "5xx"
+  ],
+  "baseline_majority": {
+    "accuracy": 0.5079,
+    "precision_macro": 0.1693,
+    "recall_macro": 0.3333,
+    "f1_macro": 0.2246,
+    "per_class": {
+      "2xx": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 27
+      },
+      "4xx": {
+        "precision": 0.5079,
+        "recall": 1.0,
+        "f1": 0.6737,
+        "support": 32
+      },
+      "5xx": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      }
+    },
+    "predicts": "4xx"
+  },
+  "records_raw": 7132,
+  "records_dedup": 314,
+  "train_size": 251,
+  "test_size": 63,
+  "n_features": 41,
+  "stratified": true,
+  "model": "RandomForestClassifier(n_estimators=300, class_weight='balanced', random_state=42)",
+  "cv_5fold": {
+    "folds": 5,
+    "random_forest": {
+      "accuracy_mean": 0.532,
+      "accuracy_std": 0.0384,
+      "f1_macro_mean": 0.3963,
+      "f1_macro_std": 0.0224
+    },
+    "baseline_majority": {
+      "accuracy_mean": 0.5128,
+      "accuracy_std": 0.0097,
+      "f1_macro_mean": 0.226,
+      "f1_macro_std": 0.0028
+    }
+  }
+}
